@@ -4,9 +4,10 @@
 整个目录本身是一个 git 仓库（远程：`FelixChen056/skills-manager-backup`），可运行同目录下的 `skill-backup.cmd`
 执行「pull → status → add → commit → push」的定期备份。
 
-共收录 **22 个 skill** + 1 个备份脚本。按来源平台分为四类：OpenAI Codex 官方、Anthropic 官方、
+共收录 **24 个 skill** + 1 个备份脚本。按来源平台分为四类：OpenAI Codex 官方、Anthropic 官方、
 社区（skills.sh / npx skills 生态）、用户自建。除新收录条目单独标注「来源待核」外，出处均于
-2026-11-04 逐一经 GitHub 检索核实。
+2026-11-04 逐一经 GitHub 检索核实。本 README 的技能清点与描述于 2026-11-30 按
+`C:\Users\admin\.cc-switch\skills` 目录实际内容复核。
 
 ## 平台归属速查表
 
@@ -18,6 +19,9 @@
 | playwright-interactive | js_repl 持久浏览器 / Electron 调试 | **OpenAI Codex 官方**（openai/skills `.curated`） | ❌ 依赖 Codex `js_repl` 特性 |
 | review-agent | 只读「缺陷优先」代码审查 | **OpenAI Codex 内置**（Codex `.system` skill） | ✅ 纯指令，通用 |
 | frontend-design | 高辨识度生产级前端设计 | **Anthropic 官方**（anthropics/skills） | ✅ 纯指令，通用 |
+| huashu-design | HTML 高保真原型 / 幻灯片 / 动画设计流程 | 社区 `alchaincyf/huashu-design`（3.5.0） | ✅ 通用 |
+| ui-craft-dense-dashboard | 密集数据后台 / 管理台设计守则 | 社区（HARNESS MIRROR） | ✅ 通用 |
+| utools-plugin-dev-skill | uTools 插件开发与维护（frontmatter name：utools-plugin-dev） | 社区 / 第三方（来源待核） | ✅ 通用 |
 | find-skills | 发现 / 安装新 skill（`npx skills`） | skills.sh 生态官方配套 | ✅ 跨 agent |
 | taste-skill | tasteskill 2.5.0 反 AI-slop 专业公司站设计 | 社区 `Leonxlnx/taste-skill`（MIT） | ✅ 跨 agent |
 | impeccable | 前端设计 / 审查 / 打磨全流程 | 社区 `pbakaus/impeccable` | ✅ 跨 agent（Codex `$` 命令风格） |
@@ -26,7 +30,6 @@
 | eli5 | 按受众水平解释任意概念 | 社区（广泛流传） | ✅ 通用 |
 | codeagent | codeagent-wrapper 多后端调度 | 社区（codeagent-wrapper 配套） | ✅ 通用（需安装该 CLI） |
 | handoff | 会话压缩成交接文档 | 社区原版 + 用户自定义规则 | ✅ 通用 |
-| technical-writing | 技术文档写作规范（结论先行 / 事实可溯源） | 社区收集（来源待核） | ✅ 通用 |
 | antidebug-breaker-skills | 反调试绕过 / JS 加密逆向 / 隐藏路由 | 用户自建 | ✅ 通用（依赖 AntiDebug Breaker MCP） |
 | jd-auto-review | 京东待评价商品自动评价流水线 | 用户自建 | ✅ 通用（依赖 AntiDebug Breaker MCP） |
 | rqdata-cli | 米筐 RQData 中国金融数据查询 | 用户自建 | ✅ 通用（需 rqdata CLI） |
@@ -79,10 +82,36 @@ Codex CLI 的官方技能库分 `.system`（系统内置，随 CLI 分发）与 
 - **平台**：Anthropic 官方技能库（Claude Code / Claude 生态），正文以 Claude 为第一人称；
   但内容是纯设计指令，无平台私有依赖，其他 Agent 亦可使用。
 
-## 三、社区技能（skills.sh / `npx skills` 生态及 GitHub 社区，9 个）
+## 三、社区技能（skills.sh / `npx skills` 生态及 GitHub 社区，12 个）
 
 skills.sh 是开放的跨 Agent 技能市场（CLI：`npx skills find/add`），技能安装在 `.agents/skills/`
 并链接到各 Agent。下列均经 GitHub 检索定位到原始仓库。
+
+> 2026-11-30 目录清点补充：`huashu-design`、`ui-craft-dense-dashboard`、
+> `utools-plugin-dev-skill` 三个技能未出现在 2026-11-04 清点中，现按实际内容归入本类。
+> 其中仅 huashu-design 的来源可由 frontmatter 直接确认；其余两个来源待核。
+
+### huashu-design（花叔Design 3.5.0）
+- **能力**：以 HTML 为媒介交付高保真原型、幻灯片、动画与可视化：任何新设计先出三个方向初稿
+  （指定风格 / 品牌也不豁免），选定后才执行。以艺术总监 / 品牌研究员 / 视觉设计师 / 动效设计师 /
+  QA 组成「工作室」，反 AI 默认审美（暖奶油底、陶土色点缀、全大写小标签、01/02/03 编号等）。
+  带 `scripts/`、`references/`、`demos/`、`assets/`（含 BGM、字体、示例素材与 vendor 脚本）。
+  生产级 Web App 或需后端的系统不适用。
+- **来源**：社区 `alchaincyf/huashu-design`（metadata 标注 3.5.0，本地含 495 个附属文件，体积较大）。
+
+### ui-craft-dense-dashboard
+- **能力**：密集数据型后台 / 管理台（Bloomberg / Retool / 线性问题视图 / admin panel）的
+  锁定式风格守则：CRAFT=7 / MOTION=3 / DENSITY=9，IBM Plex + 等宽数字、语义色、4/8 网格、
+  sparkline、tabular-nums。
+- **来源**：社区技能，正文自称「HARNESS MIRROR」且要求从官方 `skills/` 或 `commands/`
+  镜像同步；本次未检索上游源，来源待核。仅 `SKILL.md`，无附属资源。
+
+### utools-plugin-dev-skill（frontmatter name：`utools-plugin-dev`，1.0.0）
+- **能力**：uTools 插件开发与维护：功能实现、已有功能修改、uTools API 集成、preload 桥接、
+  自定义窗口、AI / MCP / 定时任务接入、开发问题排查、官方规范查询。23 个参考文件按
+  `references/api-reference/` 与 `references/development/` 组织，覆盖 ubrowser / window / system /
+  db / screen / ai、plugin.json、custom-window 等主题。
+- **来源**：社区 / 第三方，未检索到唯一权威上游，来源待核。
 
 ### find-skills
 - **能力**：引导用户发现并安装新 skill——先查 skills.sh 排行榜，再 `npx skills find <query>` 搜索，
@@ -134,14 +163,6 @@ skills.sh 是开放的跨 Agent 技能市场（CLI：`npx skills find/add`），
   失败尝试、恰好一个下一步），供新会话接续；文末返回可直接复制的中文接续指令。
 - **来源**：社区原版（Claude Code slash 风格 frontmatter：`argument-hint` / `disable-model-invocation`，
   dotfiles 中广泛收录）+ 本地追加 8 条「Additional Custom Rules」自定义规则。
-
-### technical-writing
-- **能力**：技术文档写作 house style——结论先行、每个论断可溯源、一个事实只有一个归属地、
-  禁 em / en dash、禁文内 changelog 与「上次更新」字段；按文档类型（normative / descriptive /
-  historical / runbook / reference）区分编辑规则。附 `references/style.md`（措辞禁令）与
-  `references/truth.md`（事实分级与溯源规则）。正文提及 writing-design-docs、recording-decisions
-  等一系列同级文档型 skill，本地未收录。
-- **来源**：社区收集，尚未定位到原始仓库（来源待核）。
 
 ## 四、用户自建（7 个）
 
