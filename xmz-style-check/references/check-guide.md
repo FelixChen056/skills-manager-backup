@@ -12,6 +12,7 @@
 4. **注释质量**：是否中文、是否解释 Why
 5. **性能模式**：是否存在低效循环
 6. **命名规范**：变量/函数/类/常量命名是否符合规范
+7. **三元表达式**：简单选择是否适合简化、是否嵌套或用于执行动作、改写是否保持行为一致，具体规则见 [SKILL.md](../SKILL.md) 第六节
 
 ## 量化标准
 
@@ -49,14 +50,17 @@
 - 含 `raise` 的函数缺 `:raises:`
 - Docstring `:param` 顺序与函数签名不一致
 - Docstring 字段写了类型信息（类型应交签名注解）
+- 三元表达式嵌套、为压缩行数合并复杂分支，或单独用于执行动作而不使用结果
 
 ### Info（可选优化）
 
-- 可以使用三元运算符简化
+- 简单二选一赋值或返回可使用三元表达式简化，且不改变原判断条件和分支行为
 - 可以使用海象运算符
 - 可以使用字典合并简化
 - 嵌套深度 > 4，可提取函数
 - 简单/显而易见函数写了 docstring（过度文档，可省略）
+
+**正确性问题单独报告**：如果三元表达式的使用或改写改变了判断条件、求值顺序和次数，或分支行为，应明确标注为正确性问题并说明行为差异，不能仅作为 Info 级风格优化。
 
 ## 报告格式
 
@@ -111,7 +115,7 @@
 
 ### ℹ️ Info（可选优化）
 
-**问题 6：可以使用三元运算符简化**
+**问题 6：简单二选一赋值可使用三元表达式简化**
 - 位置：第 40-43 行
 - 当前代码：
   ```python
@@ -512,6 +516,74 @@ class UserService:
     def _reset(self) -> None:
         self._state = {}
 ```
+
+### 示例 10：三元表达式使用
+
+规则定义见 [SKILL.md](../SKILL.md) 第六节。三目运算符、三元运算符和三元表达式均按同一规则检查。
+
+#### 场景 1：简单二选一赋值或返回
+
+```python
+if name_cn:
+    display_name = name_cn
+else:
+    display_name = name_en
+```
+
+**输出**：Info，可使用 `display_name = name_cn if name_cn else name_en` 简化。两个分支只是直接返回备选值时，同样可建议使用 `return value_a if condition else value_b`。
+
+#### 场景 2：嵌套三元表达式
+
+```python
+label = "高" if score >= 90 else "中" if score >= 60 else "低"
+```
+
+**输出**：Warning，多级判断应展开，避免嵌套三元表达式。
+
+```python
+if score >= 90:
+    label = "高"
+elif score >= 60:
+    label = "中"
+else:
+    label = "低"
+```
+
+#### 场景 3：执行动作与计算返回值
+
+```python
+save_record(record) if should_save else log_skip(record)
+```
+
+**输出**：Warning，结果未被使用，只用于选择执行动作，应使用 `if/else`。
+
+分支调用函数计算返回值可以正常使用，不能仅因包含函数调用而判违规：
+
+```python
+result = parse_a(raw) if use_a else parse_b(raw)
+```
+
+#### 场景 4：改写改变了有效值
+
+```python
+# 正确：保留 0、空字符串和 False，只有 None 才使用默认值
+value = configured_value if configured_value is not None else default_value
+
+# 错误改写：0、空字符串和 False 也会被默认值替换
+value = configured_value if configured_value else default_value
+```
+
+**输出**：正确性问题。当原判断条件是 `is not None` 时，不能改成真假判断。例如配置值为 `0`、默认值为 `10` 时，上面两种写法分别得到 `0` 和 `10`。
+
+同样，`ready and candidate or fallback` 不能直接替代 `candidate if ready else fallback`：当 `ready` 为 `True`、`candidate` 为 `0`、`fallback` 为 `10` 时，前者得到 `10`，后者得到 `0`。
+
+#### 场景 5：短守卫不强制转换
+
+```python
+if not records: return []
+```
+
+**输出**：保留符合短守卫规则的提前返回，无需为了使用三元表达式而改写控制流程。
 
 ## 与其他工具的配合
 

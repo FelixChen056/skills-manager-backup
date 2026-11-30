@@ -246,6 +246,16 @@ def fetch(retry: int):
 
 ---
 
+### 三元表达式
+
+| 示例 | 场景 | 检查项 |
+|------|------|--------|
+| [示例 10](references/check-guide.md#示例-10三元表达式使用) | 简单选择、嵌套、执行动作、改写行为、短守卫 | 三元表达式的适用条件与边界 |
+
+规范见 [SKILL.md](SKILL.md) 第六节，完整对照示例见上面的示例 10。
+
+---
+
 ### 综合场景
 
 | 示例 | 场景 | 检查项 | 问题数 |
@@ -320,6 +330,7 @@ class UserService:
 | 英文注释 | 示例 8 |
 | 使用 `==` 比较 None | 示例 2, 8 |
 | Docstring 结构（空行/`:raises:`/适用范围） | 示例 9 |
+| 三元表达式（简单选择/嵌套/改写行为） | [示例 10](references/check-guide.md#示例-10三元表达式使用) |
 
 ### 按关键词查找
 
@@ -332,6 +343,9 @@ class UserService:
 | SQL | 示例 5 |
 | 推导式 | 示例 2, 6, 8 |
 | 海象运算符 | 示例 2, 6, 8 |
+| 三目运算符 | [示例 10](references/check-guide.md#示例-10三元表达式使用) |
+| 三元运算符 | [示例 10](references/check-guide.md#示例-10三元表达式使用) |
+| 三元表达式 | [示例 10](references/check-guide.md#示例-10三元表达式使用) |
 | class user_service | 示例 3, 8 |
 | getUserData | 示例 3, 8 |
 
@@ -349,7 +363,7 @@ class UserService:
 
 1. 先检查 Critical 问题（类型注解、命名规范）
 2. 再检查 Warning 问题（短守卫、长表达式）
-3. 最后考虑 Info 优化（海象运算符、三元运算符）
+3. 最后考虑 Info 优化（海象运算符、三元表达式）
 
 ### 修复优先级
 

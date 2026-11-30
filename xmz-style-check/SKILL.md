@@ -12,6 +12,7 @@ description: Python 代码风格规范与检查。编辑/创建/重构 Python �
 - [ ] **类型注解完整**：可选参数 `X | None = None`，返回值必须标注
 - [ ] **Docstring 规范**：简化 Sphinx（`:param`/`:return:`/`:raises:`），禁 Google/NumPy 与 `:rtype:`；多行简述后**必须空行**；类型交签名注解不写进 docstring；含 `raise` 写 `:raises:`；简单函数可不写
 - [ ] **短守卫单行**：`if not x: return` 不换行
+- [ ] **三元表达式**：简单二选一赋值或返回优先使用，不嵌套，不改变原判断条件和分支行为
 - [ ] **长表达式提取**：XPath/正则/SQL 先提取为语义变量
 - [ ] **中文注释**：解释 Why 不解释 What
 - [ ] **长转换显式化**：复杂逻辑改用 `for` 循环，不强行推导式
@@ -166,15 +167,32 @@ for text in item_text_list:
 ## 六、表达式习惯
 
 - 优先使用 `f-string`，不用 `%` 或 `.format()`。
-- 简单二选一赋值使用三元运算符。
 - 清洗、判空、复用同一临时结果时使用海象运算符 `:=`。
 - 合并或补充字典时优先使用 `|` / `|=`，避免多次 `update()` 打散上下文。
 
 ```python
-display_name = name_cn if name_cn else name_en
 if not (clean_text := raw_text.strip()): return None
 record |= {"source": source_name, "status": "ok"}
 logging.info(f"{tag}处理完成，数量: {len(records)}")
+```
+
+### 三元表达式（三元运算符、三目运算符）
+
+Python 条件表达式也常称为三元表达式、三元运算符或三目运算符，本规范统一使用“三元表达式”。
+
+**语法**：`成立时的值 if 条件 else 不成立时的值`。先判断条件，再求值被选中的分支。
+
+- **简单选择优先使用**：两个分支只是给同一变量赋值，或直接返回两个备选值时，优先使用三元表达式。
+- **复杂分支保持展开**：不嵌套三元表达式。多级判断或每个分支包含多步操作时，使用 `if/elif/else`；长表达式沿用第四节规则，不为压缩行数增加复杂度。
+- **用于选择值**：不把三元表达式单独写成执行动作的语句。分支调用函数来计算返回值可以正常使用。
+- **保持行为一致**：改写时保留原判断条件、求值顺序和次数，以及分支行为。不能把 `is not None` 随意改成真假判断，也不能把 `a and b or c` 直接视为等价替代。
+- **保留短守卫**：不要求把提前返回、`continue`、`break` 等控制流程改成三元表达式。
+
+```python
+display_name = name_cn if name_cn else name_en
+
+# 0 是合法配置，只有 None 表示未配置
+limit = configured_limit if configured_limit is not None else default_limit
 ```
 
 ## 七、文档注释
