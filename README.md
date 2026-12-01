@@ -4,10 +4,11 @@
 整个目录本身是一个 git 仓库（远程：`FelixChen056/skills-manager-backup`），可运行同目录下的 `skill-backup.cmd`
 执行「pull → status → add → commit → push」的定期备份。
 
-共收录 **24 个 skill** + 1 个备份脚本。按来源平台分为四类：OpenAI Codex 官方、Anthropic 官方、
-社区（skills.sh / npx skills 生态）、用户自建。除新收录条目单独标注「来源待核」外，出处均于
-2026-11-04 逐一经 GitHub 检索核实。本 README 的技能清点与描述于 2026-11-30 按
-`C:\Users\admin\.cc-switch\skills` 目录实际内容复核。
+共收录 **19 个 skill** + 1 个备份脚本。按来源平台分为三类：OpenAI Codex 官方、
+社区（skills.sh / npx skills 生态）、用户自建；出处均于 2026-11-04 逐一经 GitHub 检索核实。
+本 README 的技能清点与描述于 2026-12-01 按 `C:\Users\admin\.cc-switch\skills` 目录实际内容复核；
+baseline-ui、frontend-design、gpt-taste、ui-craft-dense-dashboard、utools-plugin-dev-skill
+五个技能已由用户于 2026-12-01 移出技能池（git 历史中可恢复），相关条目随之删除。
 
 ## 平台归属速查表
 
@@ -18,15 +19,10 @@
 | playwright | playwright-cli 浏览器终端自动化 | **OpenAI Codex 官方**（openai/skills `.curated`） | ✅ 工具通用，为 Codex 打包 |
 | playwright-interactive | js_repl 持久浏览器 / Electron 调试 | **OpenAI Codex 官方**（openai/skills `.curated`） | ❌ 依赖 Codex `js_repl` 特性 |
 | review-agent | 只读「缺陷优先」代码审查 | **OpenAI Codex 内置**（Codex `.system` skill） | ✅ 纯指令，通用 |
-| frontend-design | 高辨识度生产级前端设计 | **Anthropic 官方**（anthropics/skills） | ✅ 纯指令，通用 |
 | huashu-design | HTML 高保真原型 / 幻灯片 / 动画设计流程 | 社区 `alchaincyf/huashu-design`（3.5.0） | ✅ 通用 |
-| ui-craft-dense-dashboard | 密集数据后台 / 管理台设计守则 | 社区（HARNESS MIRROR） | ✅ 通用 |
-| utools-plugin-dev-skill | uTools 插件开发与维护（frontmatter name：utools-plugin-dev） | 社区 / 第三方（来源待核） | ✅ 通用 |
 | find-skills | 发现 / 安装新 skill（`npx skills`） | skills.sh 生态官方配套 | ✅ 跨 agent |
 | taste-skill | tasteskill 2.5.0 反 AI-slop 专业公司站设计 | 社区 `Leonxlnx/taste-skill`（MIT） | ✅ 跨 agent |
 | impeccable | 前端设计 / 审查 / 打磨全流程 | 社区 `pbakaus/impeccable` | ✅ 跨 agent（Codex `$` 命令风格） |
-| baseline-ui | Tailwind UI 基线规范检查 | 社区（skills.sh，sickn33） | ✅ 通用 |
-| gpt-taste | Awwwards 级前端（AIDA + GSAP） | 社区 `sickn33/agentic-awesome-skills` | ✅ 通用（为 GPT/Codex 改写，仅手动调用） |
 | eli5 | 按受众水平解释任意概念 | 社区（广泛流传） | ✅ 通用 |
 | codeagent | codeagent-wrapper 多后端调度 | 社区（codeagent-wrapper 配套） | ✅ 通用（需安装该 CLI） |
 | handoff | 会话压缩成交接文档 | 社区原版 + 用户自定义规则 | ✅ 通用 |
@@ -74,22 +70,10 @@ Codex CLI 的官方技能库分 `.system`（系统内置，随 CLI 分发）与 
   按 P0–P3 输出每个可行动发现，不修改文件、不委托他人。Codex CLI 将其作为内置 `.system` skill 分发
   （多台机器的 `.agents/skills/.system/` 下均有同文件）。内容为纯指令，任何 Agent 均可使用。
 
-## 二、Anthropic 官方（出自 github.com/anthropics/skills，1 个）
-
-### frontend-design
-- **能力**：生成有辨识度、生产级的前端界面——先选定大胆的美学方向（极简 / 极繁 / 复古未来 / 杂志编辑风等），
-  再在字体、配色、动效、空间构成上执行到位，明确禁止 Inter/Roboto、紫色渐变等「AI 味」默认审美。
-- **平台**：Anthropic 官方技能库（Claude Code / Claude 生态），正文以 Claude 为第一人称；
-  但内容是纯设计指令，无平台私有依赖，其他 Agent 亦可使用。
-
-## 三、社区技能（skills.sh / `npx skills` 生态及 GitHub 社区，12 个）
+## 二、社区技能（skills.sh / `npx skills` 生态及 GitHub 社区，7 个）
 
 skills.sh 是开放的跨 Agent 技能市场（CLI：`npx skills find/add`），技能安装在 `.agents/skills/`
 并链接到各 Agent。下列均经 GitHub 检索定位到原始仓库。
-
-> 2026-11-30 目录清点补充：`huashu-design`、`ui-craft-dense-dashboard`、
-> `utools-plugin-dev-skill` 三个技能未出现在 2026-11-04 清点中，现按实际内容归入本类。
-> 其中仅 huashu-design 的来源可由 frontmatter 直接确认；其余两个来源待核。
 
 ### huashu-design（花叔Design 3.5.0）
 - **能力**：以 HTML 为媒介交付高保真原型、幻灯片、动画与可视化：任何新设计先出三个方向初稿
@@ -98,20 +82,6 @@ skills.sh 是开放的跨 Agent 技能市场（CLI：`npx skills find/add`），
   带 `scripts/`、`references/`、`demos/`、`assets/`（含 BGM、字体、示例素材与 vendor 脚本）。
   生产级 Web App 或需后端的系统不适用。
 - **来源**：社区 `alchaincyf/huashu-design`（metadata 标注 3.5.0，本地含 495 个附属文件，体积较大）。
-
-### ui-craft-dense-dashboard
-- **能力**：密集数据型后台 / 管理台（Bloomberg / Retool / 线性问题视图 / admin panel）的
-  锁定式风格守则：CRAFT=7 / MOTION=3 / DENSITY=9，IBM Plex + 等宽数字、语义色、4/8 网格、
-  sparkline、tabular-nums。
-- **来源**：社区技能，正文自称「HARNESS MIRROR」且要求从官方 `skills/` 或 `commands/`
-  镜像同步；本次未检索上游源，来源待核。仅 `SKILL.md`，无附属资源。
-
-### utools-plugin-dev-skill（frontmatter name：`utools-plugin-dev`，1.0.0）
-- **能力**：uTools 插件开发与维护：功能实现、已有功能修改、uTools API 集成、preload 桥接、
-  自定义窗口、AI / MCP / 定时任务接入、开发问题排查、官方规范查询。23 个参考文件按
-  `references/api-reference/` 与 `references/development/` 组织，覆盖 ubrowser / window / system /
-  db / screen / ai、plugin.json、custom-window 等主题。
-- **来源**：社区 / 第三方，未检索到唯一权威上游，来源待核。
 
 ### find-skills
 - **能力**：引导用户发现并安装新 skill——先查 skills.sh 排行榜，再 `npx skills find <query>` 搜索，
@@ -135,18 +105,6 @@ skills.sh 是开放的跨 Agent 技能市场（CLI：`npx skills find/add`），
 - **来源**：社区 `pbakaus/impeccable`（Paul Bakaus），skills.sh 明星技能；文档以 Codex 的 `$命令`
   语法为主（`.agents/skills/` 安装布局），亦适配 Claude Code（`/命令`）等。
 
-### baseline-ui
-- **能力**：Tailwind 项目的 UI 基线守则——动画时长 / 合成器属性、排版缩放、组件可访问性
-  （Base UI / Radix 等原语、aria-label）、`h-dvh`、`text-balance`、禁渐变等硬约束，防「AI 生成界面 slop」。
-- **来源**：社区（skills.sh，作者 sickn33）。
-
-### gpt-taste
-- **能力**：Awwwards 级前端设计工程——用「模拟 Python 随机」强制打破 LLM 布局惯性（Hero 架构 /
-  字体栈 / 组件架构 / GSAP 范式随机组合）、AIDA 页面结构、2-3 行大标题铁律、无缝 Bento 网格、
-  GSAP 滚动动效，全部动效强制尊重 `prefers-reduced-motion`。
-- **来源**：社区 `sickn33/agentic-awesome-skills`（上游标注 tools: claude/cursor/codex/antigravity）；
-  本地版本按「GPT / Codex 经典款」定位改写，`disable-model-invocation: true` 仅手动 `/gpt-taste` 调用。
-
 ### eli5
 - **能力**：面向指定受众解释任意主题 / 代码 / 概念 / 报错——按年龄段、学历、职业角色、亲密关系
   校准语言与类比（默认 Age 5 经典 ELI5）。
@@ -164,7 +122,7 @@ skills.sh 是开放的跨 Agent 技能市场（CLI：`npx skills find/add`），
 - **来源**：社区原版（Claude Code slash 风格 frontmatter：`argument-hint` / `disable-model-invocation`，
   dotfiles 中广泛收录）+ 本地追加 8 条「Additional Custom Rules」自定义规则。
 
-## 四、用户自建（7 个）
+## 三、用户自建（7 个）
 
 ### antidebug-breaker-skills
 - **能力**：三大方向——网站反调试识别 / 绕过与持久脚本交付；指定接口参数的 JS 加密逆向
@@ -215,10 +173,10 @@ skills.sh 是开放的跨 Agent 技能市场（CLI：`npx skills find/add`），
 
 - **`agents/openai.yaml`**：OpenAI Codex 的 skill 元数据文件（`interface.display_name`、
   `default_prompt` 的 `$skill` 调用语法、`policy.allow_implicit_invocation` 等）。
-  带此文件的 skill（antidebug-breaker-skills、gpt-taste、handoff、imagegen、impeccable、pdf、
+  带此文件的 skill（antidebug-breaker-skills、handoff、imagegen、impeccable、pdf、
   playwright、playwright-interactive、review-agent、tqsdk-trading-and-data）均按 Codex 打包规范适配，
   可在 Codex 中以 `$名称` 直达；无此文件的 skill 在 Codex 中仍可正常自动触发。
-- **`disable-model-invocation: true`**（gpt-taste、handoff）：Claude Code 的 frontmatter 字段，
+- **`disable-model-invocation: true`**（handoff）：Claude Code 的 frontmatter 字段，
   禁止模型自动调用，仅用户显式 `/名称` 触发。
 - **`agents-backup/`**：非 skill。全局指令文件的手工备份目录（`AGENTS.zh.md`、`CLAUDE-zh.md`）。
 - **skill-backup.cmd**：非 skill。cmd 批处理，依次 git pull / status / add / commit
