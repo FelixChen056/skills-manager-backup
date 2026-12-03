@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目任务总台账"
+  short_description: "在当前项目创建和维护中文任务台账，随讨论同步已确认的任务信息"
+  default_prompt: "使用 $xmz-task-ledger 维护当前项目的 docs/项目任务总台账.md，按固定模板创建或更新任务，并随讨论同步已确认的内容。"
