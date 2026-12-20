@@ -1,4 +1,4 @@
 interface:
   display_name: "项目任务总台账"
-  short_description: "维护简洁的项目任务总台账，将每项任务的详细需求、规划和设计记录到独立文档"
-  default_prompt: "使用 $xmz-task-ledger 维护当前项目的 docs/项目任务总台账.md，仅记录任务基础信息、一句话目的和详情链接；将详细需求、待确认事项、验收方式、规划和设计写入 docs/superpowers/specs/任务台账-任务编号-任务名称.md，并随讨论同步更新。"
+  short_description: "维护双层可扩展的项目任务总台账，总表仅留索引摘要，详情文档按体量沉淀决策、计划、回执与边界"
+  default_prompt: "使用 $xmz-task-ledger 维护当前项目的 docs/项目任务总台账.md（仅留基础信息、精炼目的和尖括号详情链接）及对应的 docs/superpowers/specs/任务台账-任务编号-任务名称.md（以核心三章打底，按任务复杂度扩展执行计划、实施回执、恢复步骤与范围外），并随讨论自动同步已确认决策与核验结果。"

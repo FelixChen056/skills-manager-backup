@@ -1,0 +1,5 @@
+interface:
+  display_name: "代码审计与修复"
+  short_description: "仅主动触发：对本次变更执行全维度代码审计、精准修复与回归验证"
+policy:
+  allow_implicit_invocation: false
