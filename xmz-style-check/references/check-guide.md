@@ -13,6 +13,7 @@
 5. **性能模式**：是否存在低效循环
 6. **命名规范**：变量/函数/类/常量命名是否符合规范
 7. **三元表达式**：简单选择是否适合简化、是否嵌套或用于执行动作、改写是否保持行为一致，具体规则见 [SKILL.md](../SKILL.md) 第六节
+8. **数据库字段 COMMENT**：注释是否只描述字段含义，是否混入来源、采集/生成方式、接口限制、示例或筛选/排除范围等细节，具体规则见 [SKILL.md](../SKILL.md) 第十一节
 
 ## 量化标准
 
@@ -43,6 +44,7 @@
 - 长转换使用推导式（> 80 字符且包含海象运算符）
 - 短守卫强制换行（≤ 120 字符仍换行）
 - 英文注释
+- 数据库字段 COMMENT 混入数据来源、采集/生成方式、接口限制、取值示例或筛选/排除范围等细节
 - 函数名/变量名未使用 snake_case
 - 私有方法未使用 `_` 前缀
 - 使用 `==` 比较 None（应使用 `is`）
@@ -584,6 +586,30 @@ if not records: return []
 ```
 
 **输出**：保留符合短守卫规则的提前返回，无需为了使用三元表达式而改写控制流程。
+
+### 示例 11：数据库字段 COMMENT 只写字段含义
+
+规则定义见 [SKILL.md](../SKILL.md) 第十一节。
+
+#### 场景：字段注释混入来源和采集实现信息
+
+```sql
+-- ❌ COMMENT 混入数据来源、合约示例、范围限制和采集方式
+CREATE TABLE IF NOT EXISTS `t_futures_margin` (
+    `order_book_id` VARCHAR(32) NOT NULL COMMENT '期货合约代码，米筐唯一标识；如IF2701、RB2701，不含主力连续等连续合约',
+    `date` DATE NOT NULL COMMENT '交易日期；接口无日期参数，取采集当天'
+);
+
+-- ✅ COMMENT 只保留字段含义
+CREATE TABLE IF NOT EXISTS `t_futures_margin` (
+    `order_book_id` VARCHAR(32) NOT NULL COMMENT '期货合约代码',
+    `date` DATE NOT NULL COMMENT '交易日期'
+);
+```
+
+**输出**：Warning。将 `COMMENT` 精简为字段本身的含义；只调整注释文字，不据此改动字段类型、约束、默认值或采集逻辑。
+
+---
 
 ## 与其他工具的配合
 

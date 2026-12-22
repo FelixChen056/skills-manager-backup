@@ -256,6 +256,16 @@ def fetch(retry: int):
 
 ---
 
+### 数据库字段注释
+
+| 示例 | 场景 | 检查项 |
+|------|------|--------|
+| [示例 11](references/check-guide.md#示例-11数据库字段-comment只写字段含义) | 建表字段 COMMENT | 注释只写字段含义，不混入来源或采集实现细节 |
+
+完整正反例见 [check-guide.md 示例 11](references/check-guide.md#示例-11数据库字段-comment只写字段含义)。
+
+---
+
 ### 综合场景
 
 | 示例 | 场景 | 检查项 | 问题数 |
@@ -331,6 +341,7 @@ class UserService:
 | 使用 `==` 比较 None | 示例 2, 8 |
 | Docstring 结构（空行/`:raises:`/适用范围） | 示例 9 |
 | 三元表达式（简单选择/嵌套/改写行为） | [示例 10](references/check-guide.md#示例-10三元表达式使用) |
+| 数据库字段 COMMENT 混入来源或采集细节 | [示例 11](references/check-guide.md#示例-11数据库字段-comment只写字段含义) |
 
 ### 按关键词查找
 
@@ -340,7 +351,9 @@ class UserService:
 | `if not x: return` | 示例 4 |
 | XPath | 示例 5, 8 |
 | 正则 | 示例 5 |
-| SQL | 示例 5 |
+| SQL | 示例 5, 11 |
+| COMMENT、数据库字段注释 | [示例 11](references/check-guide.md#示例-11数据库字段-comment只写字段含义) |
+| CREATE TABLE | 示例 11 |
 | 推导式 | 示例 2, 6, 8 |
 | 海象运算符 | 示例 2, 6, 8 |
 | 三目运算符 | [示例 10](references/check-guide.md#示例-10三元表达式使用) |

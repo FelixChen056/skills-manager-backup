@@ -1,13 +1,13 @@
 ---
 name: xmz-style-check
-description: Python 代码风格规范与检查。编辑/创建/重构 Python 代码时自动应用（短守卫单行、Sphinx docstring、严格类型注解）。触发检查：检查代码风格、检查风格、风格检查、style check、代码规范吗、review 代码、代码质量。
+description: Python 代码风格规范与检查；数据库建表 DDL 中的字段 COMMENT 也适用字段注释规则。编辑/创建/重构 Python 代码，或编写/检查建表 DDL 时自动应用相关规范。触发检查：检查代码风格、检查风格、风格检查、style check、代码规范吗、检查数据库字段注释、review 代码、代码质量。
 ---
 
-# xmz Python 代码风格规范与检查
+# xmz 代码风格规范与检查
 
 ## 快速自检清单
 
-编辑 Python 代码时，优先检查以下项：
+编辑 Python 代码或数据库建表 DDL 时，优先检查以下适用项：
 
 - [ ] **类型注解完整**：可选参数 `X | None = None`，返回值必须标注
 - [ ] **Docstring 规范**：简化 Sphinx（`:param`/`:return:`/`:raises:`），禁 Google/NumPy 与 `:rtype:`；多行简述后**必须空行**；类型交签名注解不写进 docstring；含 `raise` 写 `:raises:`；简单函数可不写
@@ -15,6 +15,7 @@ description: Python 代码风格规范与检查。编辑/创建/重构 Python �
 - [ ] **三元表达式**：简单二选一赋值或返回优先使用，不嵌套，不改变原判断条件和分支行为
 - [ ] **长表达式提取**：XPath/正则/SQL 先提取为语义变量
 - [ ] **中文注释**：解释 Why 不解释 What
+- [ ] **数据库字段 COMMENT**：只描述字段含义，不写来源、采集/生成方式、接口限制、示例或筛选/排除范围
 - [ ] **长转换显式化**：复杂逻辑改用 `for` 循环，不强行推导式
 - [ ] **无类型逃逸**：无 `Any`、无裸 `# type: ignore`
 
@@ -26,7 +27,7 @@ description: Python 代码风格规范与检查。编辑/创建/重构 Python �
 
 ### 角色 1：风格规范定义（自动应用）
 
-编辑 Python 代码时自动应用本规范。若项目已有更强的局部风格或用户给出更具体要求，以局部风格和用户要求优先。
+编辑 Python 代码时自动应用本规范；编写数据库建表 DDL 时应用第十一节的字段注释规则。若项目已有更强的局部风格或用户给出更具体要求，以局部风格和用户要求优先。
 
 ### 角色 2：风格检查工具（主动触发）
 
@@ -342,7 +343,23 @@ async def fetch_all(urls: list[str], semaphore: asyncio.Semaphore) -> list[dict]
 
 ---
 
-## 十一、风格检查功能
+## 十一、数据库字段注释
+
+数据库列的 `COMMENT` 只描述字段本身的含义，保持简洁、明确。不要写入上游系统或唯一标识规则、采集或生成方式、接口限制、具体取值示例、筛选或排除范围等实现细节。确需记录的背景信息放到数据字典或采集说明中。
+
+本规则只约束字段 `COMMENT` 文本，不据此修改字段类型、约束、默认值或采集逻辑。
+
+```sql
+-- ❌ 混入来源、示例和采集方式
+`order_book_id` VARCHAR(32) NOT NULL COMMENT '期货合约代码，米筐唯一标识；如IF2701、RB2701，不含主力连续等连续合约',
+`date` DATE NOT NULL COMMENT '交易日期；接口无日期参数，取采集当天',
+
+-- ✅ 只描述字段含义
+`order_book_id` VARCHAR(32) NOT NULL COMMENT '期货合约代码',
+`date` DATE NOT NULL COMMENT '交易日期',
+```
+
+## 十二、风格检查功能
 
 当用户主动触发"检查代码风格"时，阅读 `references/check-guide.md` 获取：
 
