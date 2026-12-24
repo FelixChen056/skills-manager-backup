@@ -11,10 +11,6 @@
 [![Agent-Agnostic](https://img.shields.io/badge/Agent-Agnostic-blueviolet)](https://skills.sh)
 [![Skills](https://img.shields.io/badge/skills.sh-Compatible-green)](https://skills.sh)
 
-<!-- BOOK-PROMO-START 《图解Agent Skills》京东横幅，2026-12-21下线 -->
-<a href="https://item.jd.com/14829817.html"><img src="https://raw.githubusercontent.com/alchaincyf/alchaincyf/main/assets/book-agent-skills-jd-c.jpg" alt="纸质书《图解Agent Skills：让AI记住你的工作方式》已上市，点击去京东购买" width="100%"></a>
-<!-- BOOK-PROMO-END -->
-
 <br>
 
 **在你的 agent 里打一句话，拿回一份能交付的设计。**<br>
@@ -139,6 +135,8 @@ npx skills add alchaincyf/huashu-design
 ```bash
 npx skills add alchaincyf/huashu-design
 ```
+
+> **唯一来源**：只认GitHub上的`alchaincyf/huashu-design`。其他账号下的同名skill不是我发布的，内容我没有核对过。
 
 > **装完先自检**：这个 skill 不只是 SKILL.md 一个文件，`references/`、`assets/`、`scripts/`、`demos/` 四个子目录里有 430+ 个被引用的配方、脚本、素材文件，缺一不可。装完看一眼安装目录（如 `~/.claude/skills/huashu-design/`），如果只有 SKILL.md、没有那几个子目录，说明你的 `skills` CLI 版本太旧（≤1.5.15 有个只同步单文件的 bug，已在 1.5.19 修复）。升级后再装一次即可：
 >
